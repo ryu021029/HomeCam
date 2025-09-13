@@ -1,0 +1,115 @@
+server:
+  shutdown: graceful
+  error:
+    include-message: always
+    include-stacktrace: never
+  port: 80
+  servlet:
+    encoding.force: true
+#    context-path: /vca
+  tomcat:
+    additional-tld-skip-patterns: "*.jar"
+#    basedir: ${app.logs.basedir}
+    accesslog:
+      enabled: true
+#      directory: ${app.logs.path}
+#      pattern: "%{yyyy-MM-dd HH:mm:ss.SSS}t %h \"%r\" %s (%D ms)"
+#      max-days: ${logging.logback.rollingpolicy.max-history}
+#      condition-unless: noAccessLog
+    threads.max: 200
+    use-relative-redirects: true
+    remoteip:
+      remote-ip-header: x-forwarded-for
+      protocol-header: x-forwarded-proto
+
+security:
+  jwt:
+    token:
+      secret-key: secret-key!secret-key!secret-key!secret-key!secret-key!secret-key!secret-key!secret-key
+      expire-length: 3600000 # 1 minutes duration by default: 60 minutes * 60 seconds * 1000 miliseconds
+#      expire-length: 5000 # 5 minutes duration by default: 5 minutes * 60 seconds * 1000 miliseconds
+
+
+spring:
+  application:
+    name: HomeCamServer
+  devtools.restart.enabled: false
+  pid:
+    file: ${app.logs.filename}.pid
+    fail-on-write-error: true
+  jackson:
+    mapper.DEFAULT_VIEW_INCLUSION: true
+    default-property-inclusion: NON_NULL
+  profiles.active: local
+  datasource:
+    driverClassName: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://localhost:3306/hometek_db
+    username: hometek
+    password: dream1004
+#  hazelcast.config: classpath:hazelcast.yaml
+  thymeleaf:
+    prefix: classpath:/templates
+
+#logging:
+#  file:
+#    name: ${app.logs.full-path}/${app.logs.filename}.log
+#  logback:
+#    rollingpolicy:
+#      max-file-size: 300MB
+#      max-history: 30
+#      total-size-cap: 10GB
+#      file-name-pattern: ${app.logs.full-path}/${app.logs.filename}_%d{yyyy-MM-dd}_%i.log
+#  pattern:
+#    console: "%d %-5p [%t] %M\\(%F:%L\\) %m%n"
+#    file: ${logging.pattern.console}
+#  level:
+#    io.swagger.models.parameters.AbstractSerializableParameter: error
+#    com.hazelcast.internal.diagnostics.HealthMonitor: warn
+#    com.gsretail: error
+    
+logging:
+  logback:
+    rollingpolicy:
+      max-file-size: 300MB
+      max-history: 30
+      total-size-cap: 10GB
+      file-name-pattern: ${app.logs.full-path}/${app.logs.filename}_%d{yyyy-MM-dd}_%i.log
+  pattern:
+    console: "%d %-5p [%t] %M\\(%F:%L\\) %m%n"
+  level:
+    io.swagger.models.parameters.AbstractSerializableParameter: error
+    com.hazelcast.internal.diagnostics.HealthMonitor: warn
+    com.gsretail: debug
+# 2024.08.07 datadog add
+    root: info
+  loggers:
+    com.gsretail.service: debug
+    com.gsretail.controller: info
+    
+appKey:
+  path: files
+
+#mybatis:
+#  mapper-locations: mapper/${app.mapper.vendor}/**/*.xml
+#  type-aliases-package: com.gsretail.logserver.model
+#  configuration:
+#    map-underscore-to-camel-case: true
+
+common:
+  logs.properties: true
+  data-grid.enabled: true
+  http-client:
+    default:
+      connect-timeout-sec: 2
+      read-timeout-sec: 10
+      max-conn-total: ${server.tomcat.threads.max}
+      max-conn-per-route: ${common.http-client.default.max-conn-total}
+
+app:
+  logs:
+    basedir: .
+    path: logs
+    full-path: ${app.logs.basedir}/${app.logs.path}
+    filename: app
+
+  api.version: v1

@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    driverClassName: org.postgresql.Driver
+    url: "jdbc:postgresql://hometek.co.kr:15436/hometek_db?currentSchema=homecam"
+    username: hometek
+    password: dream1004
+
+# delete, username, password
+
+  jpa:
+    hibernate.ddl-auto: update
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant-path-matcher
